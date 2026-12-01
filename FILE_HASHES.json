@@ -11,6 +11,18 @@
     "bytes": 234,
     "sha256": "7899e374418c0fe5718e3d130ec0ae7941a5160f998639a7ca45110c30c20c93"
   },
+  "README.md": {
+    "bytes": 10788,
+    "sha256": "5a3c82ca4ca6544a1041e7fe22eb6ef6154e94396bebac9a79b10b6bfd4d6cf8"
+  },
+  "README_使用说明.txt": {
+    "bytes": 1064,
+    "sha256": "e0ae0366d3af87551aea8db8a02cd99e2eab5ccce8885218b16b01f669a94b59"
+  },
+  "data/SOURCES.txt": {
+    "bytes": 1049,
+    "sha256": "6a078d7d4fae5dd6eeb738c5c668d0b785a23e591d3b433c013737b9ca0aca4a"
+  },
   "data/manifest.json": {
     "bytes": 5438,
     "sha256": "f884c1347f8d351cd90faaea47a7f31ae87a1c47f214f79b00fb10a4b7aa3b9e"
@@ -27,13 +39,25 @@
     "bytes": 466706,
     "sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7"
   },
-  "data/SOURCES.txt": {
-    "bytes": 1049,
-    "sha256": "6a078d7d4fae5dd6eeb738c5c668d0b785a23e591d3b433c013737b9ca0aca4a"
-  },
   "docs/GITHUB_SUBMISSION.md": {
     "bytes": 4146,
     "sha256": "547e593b866c0d7ab0f765ac715f325b401a67512d0196b3bdfcce0c533ef842"
+  },
+  "docs/PERFORMANCE.md": {
+    "bytes": 5574,
+    "sha256": "ceef42f4133497d56a49c6465d4a8686168b8a47a4a9148facee49c36e503627"
+  },
+  "docs/PROVENANCE.md": {
+    "bytes": 2709,
+    "sha256": "9fadc4bee11c4c66b67531aba22a27de558b8f72100dff01fd6fd11d4be277a0"
+  },
+  "docs/RUNNING.md": {
+    "bytes": 7168,
+    "sha256": "b0978adc6bf5ae9dd28de77ac6d3057301f4b475deff2b4524aabb99e8edbf27"
+  },
+  "docs/history/README.md": {
+    "bytes": 861,
+    "sha256": "2d3972bd44248c0ed7101369def183d7ed3d9c83cefcb117836fdbf88868a068"
   },
   "docs/history/initial_delivery_validation.json": {
     "bytes": 334,
@@ -55,21 +79,13 @@
     "bytes": 1319,
     "sha256": "db69c19cdeccc2ee33d82bd6ff70494e20701e059ad79f989c3e6602ecbc816e"
   },
-  "docs/history/README.md": {
-    "bytes": 861,
-    "sha256": "2d3972bd44248c0ed7101369def183d7ed3d9c83cefcb117836fdbf88868a068"
+  "experiments/submitted_2026-12-01/FILE_HASHES.json": {
+    "bytes": 5784,
+    "sha256": "8d60fda09adece6635002b7d215dbd6cdd8c93c8d4b9812c71bac44dde9eea62"
   },
-  "docs/PERFORMANCE.md": {
-    "bytes": 5574,
-    "sha256": "ceef42f4133497d56a49c6465d4a8686168b8a47a4a9148facee49c36e503627"
-  },
-  "docs/PROVENANCE.md": {
-    "bytes": 2709,
-    "sha256": "9fadc4bee11c4c66b67531aba22a27de558b8f72100dff01fd6fd11d4be277a0"
-  },
-  "docs/RUNNING.md": {
-    "bytes": 7168,
-    "sha256": "b0978adc6bf5ae9dd28de77ac6d3057301f4b475deff2b4524aabb99e8edbf27"
+  "experiments/submitted_2026-12-01/README.md": {
+    "bytes": 869,
+    "sha256": "7d27d4f018593e5eb536b335089af4d519c895b52528d1b050f2daf203ff592f"
   },
   "experiments/submitted_2026-12-01/build/build.json": {
     "bytes": 1018,
@@ -130,14 +146,6 @@
   "experiments/submitted_2026-12-01/figures/coffee_blurred.png": {
     "bytes": 125823,
     "sha256": "06aefa0d223e16a8270d99888e9ca5c13c9229b795e1f25ad0efc46023da4631"
-  },
-  "experiments/submitted_2026-12-01/FILE_HASHES.json": {
-    "bytes": 5784,
-    "sha256": "8d60fda09adece6635002b7d215dbd6cdd8c93c8d4b9812c71bac44dde9eea62"
-  },
-  "experiments/submitted_2026-12-01/README.md": {
-    "bytes": 869,
-    "sha256": "7d27d4f018593e5eb536b335089af4d519c895b52528d1b050f2daf203ff592f"
   },
   "experiments/submitted_2026-12-01/report/report_metrics.json": {
     "bytes": 159,
@@ -291,14 +299,6 @@
     "bytes": 125823,
     "sha256": "06aefa0d223e16a8270d99888e9ca5c13c9229b795e1f25ad0efc46023da4631"
   },
-  "README.md": {
-    "bytes": 8064,
-    "sha256": "4db78e08ce69a03049cf1367280792d109a51e1a8d5d56e944ed570e2cb109bf"
-  },
-  "README_使用说明.txt": {
-    "bytes": 1064,
-    "sha256": "e0ae0366d3af87551aea8db8a02cd99e2eab5ccce8885218b16b01f669a94b59"
-  },
   "report/report_metrics.json": {
     "bytes": 159,
     "sha256": "41bf8e08dde04e47a81fbf7cb1e9839698b131f73e1e8a15f8b67186ec7aa69c"
@@ -306,6 +306,10 @@
   "report/实验报告.pdf": {
     "bytes": 523188,
     "sha256": "8f1f6bedb05218064759a2e94097593ec28d1c53a0ac2d12fccd213968753458"
+  },
+  "report/系统优化课程实验报告_高斯模糊性能优化.docx": {
+    "bytes": 304753,
+    "sha256": "a4c037edd4e5216caf7d4b64827ae27fa23fe21268043b175bce4006a1335297"
   },
   "requirements.txt": {
     "bytes": 132,
