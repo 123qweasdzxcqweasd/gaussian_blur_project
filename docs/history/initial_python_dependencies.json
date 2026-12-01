@@ -1,0 +1,18 @@
+{
+  "numpy": "2.3.5",
+  "Pillow": "13.0.0",
+  "opencv-python-headless": "5.0.0.93",
+  "matplotlib": "3.11.2",
+  "psutil": "7.2.2",
+  "reportlab": "4.4.9",
+  "pypdf": "6.21.4",
+  "contourpy": "1.4.0",
+  "cycler": "0.12.1",
+  "fonttools": "4.68.0",
+  "kiwisolver": "1.5.1",
+  "packaging": "26.3",
+  "pyparsing": "3.3.3",
+  "python-dateutil": "4.0.0",
+  "tzdata": "2026.6",
+  "charset-normalizer": "3.5.2"
+}

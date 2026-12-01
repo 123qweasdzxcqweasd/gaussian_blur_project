@@ -1,0 +1,25 @@
+# Rebuild local environments and CPU-specific binaries on each computer.
+/.venv/
+/venv/
+/work/
+/build/
+/experiments/local/
+/dist/
+__pycache__/
+*.py[cod]
+*.dll
+*.so
+*.dylib
+*.exe
+*.7z
+*.zip
+.DS_Store
+Thumbs.db
+/.idea/
+/.vscode/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+~$*

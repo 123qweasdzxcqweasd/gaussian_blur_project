@@ -1,0 +1,54 @@
+{
+  "method": "Derived from medians of recorded three-image batch total_ms; no new timing",
+  "scope": "3 resized grayscale 4K PNGs, k=15, buffered warm-cache read/filter/PNG output",
+  "rows": [
+    {
+      "version": "V0",
+      "images_per_batch": 3,
+      "batch_median_ms": 2485.874,
+      "images_per_second": 1.2068190101348661,
+      "mean_time_per_image_in_batch_ms": 828.6246666666666,
+      "end_to_end_speedup": 1.0
+    },
+    {
+      "version": "V1",
+      "images_per_batch": 3,
+      "batch_median_ms": 915.9264000000001,
+      "images_per_second": 3.275372344328103,
+      "mean_time_per_image_in_batch_ms": 305.3088,
+      "end_to_end_speedup": 2.7140543170280926
+    },
+    {
+      "version": "V2",
+      "images_per_batch": 3,
+      "batch_median_ms": 620.7778,
+      "images_per_second": 4.832647043757042,
+      "mean_time_per_image_in_batch_ms": 206.92593333333332,
+      "end_to_end_speedup": 4.004450545750831
+    },
+    {
+      "version": "V3",
+      "images_per_batch": 3,
+      "batch_median_ms": 577.9802999999999,
+      "images_per_second": 5.19048832633223,
+      "mean_time_per_image_in_batch_ms": 192.66009999999997,
+      "end_to_end_speedup": 4.300966659244269
+    },
+    {
+      "version": "OpenCV_1",
+      "images_per_batch": 3,
+      "batch_median_ms": 586.4219499999999,
+      "images_per_second": 5.115770308393129,
+      "mean_time_per_image_in_batch_ms": 195.4739833333333,
+      "end_to_end_speedup": 4.239053466535487
+    },
+    {
+      "version": "OpenCV_4",
+      "images_per_batch": 3,
+      "batch_median_ms": 553.2493999999999,
+      "images_per_second": 5.422509269779598,
+      "mean_time_per_image_in_batch_ms": 184.41646666666665,
+      "end_to_end_speedup": 4.493224936168029
+    }
+  ]
+}

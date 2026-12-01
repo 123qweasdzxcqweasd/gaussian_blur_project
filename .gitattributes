@@ -1,0 +1,4 @@
+# Preserve exact source/CSV bytes so the recorded SHA-256 hashes survive cloning.
+* -text
+*.png binary
+*.pdf binary

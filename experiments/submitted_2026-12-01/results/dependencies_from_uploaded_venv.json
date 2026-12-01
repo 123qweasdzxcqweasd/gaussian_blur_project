@@ -1,0 +1,23 @@
+{
+  "source": "METADATA files in the virtual environment supplied with the uploaded archive",
+  "scope": "Archive inspection; not a new pip freeze or proof that the environment never changed after measurement",
+  "packages": {
+    "charset-normalizer": "3.5.3",
+    "contourpy": "1.4.0",
+    "cycler": "0.12.1",
+    "fonttools": "4.69.1",
+    "kiwisolver": "1.5.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.3.5",
+    "opencv-python-headless": "5.0.0.93",
+    "packaging": "26.4",
+    "pillow": "13.0.0",
+    "pip": "25.0.1",
+    "psutil": "7.2.2",
+    "pyparsing": "3.3.3",
+    "pypdf": "6.21.4",
+    "python-dateutil": "4.0.0",
+    "reportlab": "4.4.9",
+    "tzdata": "2026.6"
+  }
+}

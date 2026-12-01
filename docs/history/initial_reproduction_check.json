@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-11-17T18:30:04.674293+08:00",
+  "method": "Fresh venv without --system-site-packages; separate source copy; rebuilt native library; complete quick pipeline including PDF",
+  "same_direct_dependency_versions": true,
+  "correctness": {
+    "checks": 240,
+    "passed": 240,
+    "max_abs_error": 7.209973414967763e-07,
+    "abs_tol": 2e-05,
+    "rel_tol": 2e-05,
+    "reference": "Independent NumPy float64 direct convolution of float32 1D coefficients",
+    "scope": "Small arrays, odd sizes, stripes/halos, images smaller than kernel, 1/2/4/8 threads"
+  },
+  "large_checks": 21,
+  "all_large_passed": true,
+  "quick_timing_rows": 63,
+  "quick_pipeline_rows": 18,
+  "formal_results_preserved": true,
+  "application_checks": [
+    {
+      "image": "astronaut",
+      "shape": [
+        512,
+        512
+      ],
+      "max_uint8_difference": 1
+    },
+    {
+      "image": "chelsea",
+      "shape": [
+        300,
+        451
+      ],
+      "max_uint8_difference": 1
+    },
+    {
+      "image": "coffee",
+      "shape": [
+        400,
+        600
+      ],
+      "max_uint8_difference": 1
+    }
+  ],
+  "wrapper_powershell_parse_errors": 0,
+  "scope": "Functional clean-environment reproduction; quick mode is not a second full-matrix performance study"
+}

@@ -1,0 +1,14 @@
+{
+  "compute_rows": 1890,
+  "configurations": 189,
+  "repeats_per_configuration": 10,
+  "pipeline_rows": 60,
+  "scaling_rows": 40,
+  "measurement_source_hashes_verified": {
+    "src/gaussian.cpp": true,
+    "scripts/run.py": true,
+    "scripts/build.py": true
+  },
+  "pdf_pages": 12,
+  "headline_numbers_verified": true
+}

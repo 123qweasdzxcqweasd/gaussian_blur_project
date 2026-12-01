@@ -1,0 +1,16 @@
+数据集固定为 scikit-image v0.25.2 的三张公开示例图。
+
+coffee.png：CC0，摄影者 Rachel Michetti；原图 600 x 400。
+chelsea.png：CC0，摄影者 Stefan van der Walt；原图 451 x 300。
+astronaut.png：NASA Eileen Collins 图像，scikit-image 文档注明无已知版权限制；原图 512 x 512。
+
+原图下载地址为：
+https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/coffee.png
+https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/chelsea.png
+https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/astronaut.png
+官方数据说明：
+https://scikit-image.org/docs/0.25.x/api/skimage.data.html
+
+处理：转灰度，居中裁剪并用 Lanczos 缩放至 1920x1080、2560x1440、3840x2160。
+这些是同一真实图像的尺寸扫描，不是原生 4K 摄影数据集。实验只覆盖灰度 float32 滤波和灰度 PNG 流程。
+所有源文件及派生输入的 SHA-256 在 manifest.json 中；verify_inputs.py 校验随包原图。
