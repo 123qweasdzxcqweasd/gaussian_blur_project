@@ -6,40 +6,38 @@ Python 负责数据准备、数值校验、计时和结果汇总，C++ 实现计
 
 ## 报告与实验材料
 
-| 材料 | 链接与说明 |
+| 材料 | 内容 |
 | --- | --- |
-| Word 课程实验报告 | [系统优化课程实验报告_高斯模糊性能优化.docx](report/系统优化课程实验报告_高斯模糊性能优化.docx)：研究背景、方法、优化原理和实验分析；当前实验章节记录前期 i5-9300H 环境 |
-| 本次 full 实验报告 PDF | [实验报告.pdf](experiments/submitted_2026-12-01/report/实验报告.pdf)：对应 2026-12-01 的 i5-12500H 实测结果 |
-| 原始计时与统计结果 | [固定提交结果目录](experiments/submitted_2026-12-01/results/)：逐轮 CSV、统计汇总、正确性检查和机器可读结论 |
-| 环境与构建配置 | [environment.json](experiments/submitted_2026-12-01/results/environment.json) · [build.json](experiments/submitted_2026-12-01/build/build.json) |
-| 优化源码 | [gaussian.cpp](src/gaussian.cpp) |
-| 运行与复现说明 | [docs/RUNNING.md](docs/RUNNING.md) |
-| 指标解释与性能分析 | [docs/PERFORMANCE.md](docs/PERFORMANCE.md) |
-| AI 使用情况声明 | [AI_USAGE.txt](AI_USAGE.txt) |
+| [Word 课程实验报告](report/系统优化课程实验报告_高斯模糊性能优化.docx) | 研究背景、优化方法、实验分析和复现附录 |
+| [PDF 实验报告](experiments/rerun_20261204_102344/report/实验报告.pdf) | 2026-12-04 完整实验的图表和分析 |
+| [原始计时和统计结果](experiments/rerun_20261204_102344/results/) | 逐轮 CSV、统计汇总和数值校验 |
+| [实验环境](experiments/rerun_20261204_102344/results/environment.json) · [构建配置](experiments/rerun_20261204_102344/build/build.json) | 处理器、软件版本、编译参数和源码哈希 |
+| [优化源码](src/gaussian.cpp) · [运行说明](docs/RUNNING.md) | 五个实现版本和复现流程 |
+| [AI 使用情况声明](AI_USAGE.txt) | 方案、代码、分析和文档中的辅助用途 |
 
-**报告的数据范围：**Word 报告当前记录的是前期 i5-9300H 实验，综合计算加速为 50.39 倍、完整流程加速为 8.57 倍、条带高度为 128；本次固定提交的 CSV、PDF 以及下方性能表来自 i5-12500H，分别为 37.93 倍、4.30 倍和条带 64。两组数据对应不同机器，应按各自环境阅读；本次结果的核对依据是固定提交目录中的原始记录与环境配置。
+Word 和 PDF 都使用 2026-12-04 的完整实验记录。12 月 1 日的结果和分析保存在原归档中，供回看此前的测量。[12 月 1 日归档](experiments/submitted_2026-12-01/) · [12 月 1 日性能分析](docs/PERFORMANCE.md)
 
 ## 本次提交的实测结果
 
-正式结果来自 **2026-12-01 的 Intel Core i5-12500H 电脑**：Windows 11、64 位 Python 3.12.10、GCC 16.2.0，约 16 GB 内存。环境记录为 12 个物理核、16 个逻辑处理器；主比较采用 4 线程，独立校准选择的条带高度为 **64 行**。
+2026-12-04 的完整实验使用 Intel Core i5-12500H，12 个物理核、16 个逻辑处理器，运行 Windows 11、64 位 Python 3.12.10 和 GCC 16.2.0。主比较请求 4 线程，独立校准选出的条带高度为 **128 行**。
 
 | 指标与范围 | 基线 V0 | 优化 V3 | 结果 |
 | --- | ---: | ---: | ---: |
-| 三张 4K 灰度 PNG 的完整批次中位耗时 | 2485.87 ms | 577.98 ms | 4.30 倍加速 |
-| 由批次中位耗时换算的处理速率 | 1.21 张/秒 | 5.19 张/秒 | 同一批次定义 |
-| coffee 4K、15×15 的滤波中位耗时 | 2259.06 ms | 19.68 ms | 114.80 倍加速 |
-| 全部 27 个负载的配对几何平均计算加速 | 1.00 | 37.93 | 各负载等权 |
+| 三张 4K 灰度 PNG 的完整批次中位耗时 | 7796.58 ms | 1632.94 ms | 4.77 倍加速 |
+| 由批次中位耗时换算的处理速率 | 0.38 张/秒 | 1.84 张/秒 | 三张图为一批 |
+| coffee 4K、15×15 的滤波中位耗时 | 1425.71 ms | 11.70 ms | 121.80 倍加速 |
+| 全部 27 个负载的配对几何平均计算加速 | 1.00 | 47.60 | 各负载等权 |
 
-完整流程包含读取及浮点转换、核与缓冲准备、滤波、量化及 PNG 编码写出。处理速率按 `3 × 1000 / 批次中位耗时(ms)` 换算，表示该三图批处理实现的速率。OpenCV 四线程的完整批次中位耗时为 553.25 ms，全部计算负载的几何平均加速为 49.57 倍，在本次比较中均优于 V3。
+完整流程包含读取和浮点转换、缓冲准备、滤波、量化及 PNG 写出。处理速率按 `3 × 1000 / 批次中位耗时(ms)` 换算。OpenCV 四线程的完整批次中位耗时为 1588.77 ms，全部计算负载的几何平均加速为 65.70 倍，两项比较中均快于 V3。
 
-![完整图片处理流程的耗时构成](experiments/submitted_2026-12-01/figures/04_pipeline.png)
+![完整图片处理流程的耗时构成](experiments/rerun_20261204_102344/figures/04_pipeline.png)
 
 ## 测量 分析 优化 验证
 
 | 环节 | 实现与证据 |
 | --- | --- |
 | 测量 | [run.py](scripts/run.py) 记录滤波调用、1/2/4/8 线程扩展和读取至 PNG 写出的完整流程；保留预热、随机化顺序及逐轮数据 |
-| 分析 | [summarize.py](scripts/summarize.py) 计算中位数、IQR、配对加速比与几何平均，生成统计和图表；[性能分析](docs/PERFORMANCE.md) 解释分层收益及端到端限制 |
+| 分析 | [summarize.py](scripts/summarize.py) 计算中位数、IQR、配对加速比与几何平均，生成统计和图表；[本轮实验报告](experiments/rerun_20261204_102344/report/实验报告.pdf) 解释分层收益和端到端限制 |
 | 优化 | [gaussian.cpp](src/gaussian.cpp) 保留 V0、V1、V1S、V2、V3，实现逐层对照 |
 | 验证 | 小规模输入对照独立 NumPy float64 参考，正式大图对照 OpenCV；[verify_submission.py](scripts/verify_submission.py) 核验快照、源码哈希并从 CSV 复算主要统计 |
 
@@ -64,10 +62,10 @@ Python 负责数据准备、数值校验、计时和结果汇总，C++ 实现计
 git clone https://github.com/123qweasdzxcqweasd/gaussian_blur_project.git
 Set-Location -LiteralPath .\gaussian_blur_project
 
-# 核验固定 full 快照、原图和测量源码，并复算主要统计
+# 复算 12 月 1 日归档的主要统计，并核验原图与测量源码
 py -3.12 .\scripts\verify_submission.py
 
-# 核验本版本文件清单中的全部文件
+# 额外核验清单中的文件字节，覆盖 12 月 4 日归档
 py -3.12 .\scripts\verify_submission.py --all-files
 ```
 
@@ -98,7 +96,13 @@ powershell -ExecutionPolicy Bypass -File .\run_all.ps1 -Profile quick -PythonExe
 | quick | 63 | 18 | 12 | 验证整个运行流程 |
 | full | 1890 | 60 | 40 | 完整正式实验 |
 
-**重跑会更新根目录下的 `results/`、`figures/`、`report/` 和输入清单。**本次 full 的固定材料保存在 `experiments/submitted_2026-12-01/`，原有实验脚本不会写入该目录。不同电脑应记录各自的测量结果，耗时不要求与本次实验完全相同。
+一键运行会更新根目录下的 `results/`、`figures/`、`report/` 和输入清单。12 月 4 日的正式数据存于 `experiments/rerun_20261204_102344/`。一键运行的默认输出位于根目录，所用机器和耗时记录在每次生成的环境与结果文件中。
+
+可使用现有归档重建 PDF。命令直接读取 12 月 4 日的数据和图表。
+
+```powershell
+& .\.venv\Scripts\python.exe .\scripts\make_report.py --experiment-dir experiments/rerun_20261204_102344
+```
 
 逐阶段命令、编译器选择、常见问题和 Linux 入口见 [运行与复现说明](docs/RUNNING.md)。本次正式性能数据来自所记录的 Windows 环境。
 
@@ -107,7 +111,7 @@ powershell -ExecutionPolicy Bypass -File .\run_all.ps1 -Profile quick -PythonExe
 完成 quick 或 full 的环境准备和构建后，可运行实际图片处理入口：
 
 ```powershell
-& .\.venv\Scripts\python.exe .\scripts\process_images.py --input 'D:\images' --output 'D:\blurred_parallel' --version parallel --kernel 15 --threads 4 --tile 64
+& .\.venv\Scripts\python.exe .\scripts\process_images.py --input 'D:\images' --output 'D:\blurred_parallel' --version parallel --kernel 15 --threads 4 --tile 128
 ```
 
 输入可以是单张图片或图片目录，目录不递归扫描。输出为保持原始宽高的灰度 PNG，并生成含每张图参数、滤波时间和完整处理时间的 `processing_summary.csv`。请使用新的输出目录，程序会拒绝覆盖已有结果。
@@ -122,7 +126,7 @@ powershell -ExecutionPolicy Bypass -File .\run_all.ps1 -Profile quick -PythonExe
 - 240 项小规模独立 float64 参考检查和 189 项正式大图配置检查均通过。容限为 `abs_error <= 2e-5 + 2e-5 * abs(reference)`。这些检查属于数值测试，未使用形式化求解器。
 - 统计先求每配置十轮的中位数，再计算同负载加速比和跨负载几何平均。滤波计时、线程扩展和完整批次分别来自不同实验。
 
-结论限定于本次硬件、输入和灰度图片处理范围。实验没有控制温度、频率或强制绑核；对应局限及记录来源见 [性能分析](docs/PERFORMANCE.md) 和 [来源说明](docs/PROVENANCE.md)。
+结论限定于本次硬件、输入和灰度图片处理范围。实验没有控制温度、频率或强制绑核；对应局限见 [本轮 PDF](experiments/rerun_20261204_102344/report/实验报告.pdf)。
 
 ## 目录
 
@@ -132,8 +136,9 @@ scripts/                          构建、校验、基准、应用处理和报�
 data/                             原图、来源和输入清单
 results/                          当前工作实验数据
 figures/                          当前工作图表
-report/                           Word 报告与当前工作 PDF
-experiments/submitted_2026-12-01/   本次 full 的固定结果、报告和测量源码
+report/                           Word 报告与 PDF
+experiments/rerun_20261204_102344/   12 月 4 日正式结果、图表和构建配置
+experiments/submitted_2026-12-01/   12 月 1 日 full 归档
 docs/                             运行、性能分析、来源及历史资料说明
 AI_USAGE.txt                      AI 使用情况声明
 FILE_HASHES.json                   本版本文件完整性清单

@@ -17,15 +17,20 @@ from reportlab.platypus import (SimpleDocTemplate,Paragraph,Spacer,Table,TableSt
                                PageBreak,Image,KeepTogether)
 from build import ROOT
 
-R=ROOT/'results';F=ROOT/'figures'
 NAVY=colors.HexColor('#17304c');TEAL=colors.HexColor('#168d88');GRAY=colors.HexColor('#526274')
 LIGHT=colors.HexColor('#eef4f7');GOLD=colors.HexColor('#c28625')
 
-def load(name):return json.loads((R/name).read_text(encoding='utf-8'))
-def read(name):
-    with (R/name).open(encoding='utf-8',newline='') as f:return list(csv.DictReader(f))
+def make_report(experiment_dir=None):
+    experiment = Path(experiment_dir).resolve() if experiment_dir is not None else ROOT
+    R, F = experiment / 'results', experiment / 'figures'
 
-def make_report():
+    def load(name):
+        return json.loads((R / name).read_text(encoding='utf-8'))
+
+    def read(name):
+        with (R / name).open(encoding='utf-8', newline='') as stream:
+            return list(csv.DictReader(stream))
+
     data=load('findings.json');env=load('environment.json');tune=load('tuning.json')
     for name,candidates in [('CN',['C:/Windows/Fonts/simsun.ttc','/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc']),
                             ('HEAD',['C:/Windows/Fonts/simhei.ttf','/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc'])]:
@@ -232,7 +237,7 @@ def make_report():
          fmt(x['parallel_efficiency']*100,1)+'%',fmt(x['cpu_equivalents'])] for x in data['scaling']],
         [26*mm,35*mm,35*mm,36*mm,42*mm])
     add('等效占用核数定义为进程 CPU 时间 / 墙钟时间；一段时间内多个线程同时占用处理器时，该值可大于 1。该指标受操作系统计时分辨率和线程同步影响，只作辅助诊断。')
-    add('本机有 4 个物理核与 8 个逻辑处理器。8 个软件线程共享物理执行资源，不能按 8 个独立物理核解释。同步、条带数量、内存带宽、共享缓存和温度/频率变化均可能限制扩展。正式主比较固定请求 4 线程，8 线程仅用于扩展性分析。')
+    add(f'环境记录显示，本机有 {env["physical_cores"]} 个物理核和 {env["logical_cpus"]} 个逻辑处理器。实验采用系统默认调度，线程的实际分配由操作系统决定。同步、条带数量、访存和频率变化都可能影响扩展。主比较请求 {measured_threads} 线程，扩展实验另外扫描线程数。')
     best=min(data['scaling'],key=lambda x:x['median_ms'])
     add(f'该固定负载下，实测最低中位耗时出现在 {best["threads"]} 线程，为 {best["median_ms"]:.2f} ms；这属于本机该场景的观察，不代表其他场景都应采用相同线程数。')
     page()
@@ -247,6 +252,9 @@ def make_report():
     f=pipeline['V0']['compute_ms']/pipeline['V0']['median_ms']
     ceiling=1/max(1-f,1e-9)
     add(f'基线流程中，滤波约占 {100*f:.1f}% 的墙钟时间。若仅把滤波耗时降到零且其他阶段不变，Amdahl 估算的端到端上限约为 {ceiling:.2f} 倍。实际 V3 的完整流程收益为 {pipeline["V3"]["speedup_vs_V0"]:.2f} 倍，需与图像解码、浮点转换、量化和 PNG 编码一起解读。')
+    base_rate = 3000 / pipeline['V0']['median_ms']
+    optimized_rate = 3000 / pipeline['V3']['median_ms']
+    add(f'按三张图除以批次中位耗时换算，处理速率从 {base_rate:.2f} 张/秒提升至 {optimized_rate:.2f} 张/秒。')
     add('这里包括正常缓存下的 PNG 文件读取与缓冲写出，未强制磁盘同步；数据准备、进程启动和 Python 模块导入不计入批次。该指标适用于本项目的持续批处理流程，不代表任意应用的端到端延迟。','small')
     page()
 
@@ -279,7 +287,9 @@ def make_report():
     add('python scripts/run.py --stage prepare\npython scripts/run.py --stage validate --compiler PATH_TO_GXX\npython scripts/run.py --stage bench --skip-build --profile full\npython scripts/run.py --stage summarize\npython scripts/run.py --stage report','code')
     add('Linux 可执行 bash run_all.sh full，前提为 Python 3.12、venv 与支持 OpenMP 的 GCC；该入口提供跨平台代码路径，本次正式性能结果仅在 Windows 上取得。中文 PDF 生成优先读取系统中文字体，Windows 使用宋体/黑体；字体不可用时退回 STSong。','small')
     sub('可追溯材料与 AI 辅助')
-    add('逐轮 CSV、分位数汇总、环境/构建配置、原图和输入哈希、OpenCV 构建信息、向量化日志均随包提供。AI_USAGE.txt 记录 AI 参与的方案、代码、测量与报告工作；实验数字均来自实际运行。提交者应理解并能独立复现与解释实现。')
+    if experiment_dir is not None:
+        add(f'本报告的逐轮计时、环境和图表来自实验归档 {experiment.name}。生成报告直接读取这组记录。')
+    add('逐轮 CSV、环境配置、向量化日志及输入哈希随仓库提供。AI_USAGE.txt 说明 AI 在方案、代码、分析和文档中的辅助用途。复现实验不依赖 AI 服务。')
     sub('参考资料')
     references=[
       '[1] 郭健美：《L8 系统优化的两个案例》，第 48-49 页：性能工程方法与课程项目要求。',
@@ -289,7 +299,7 @@ def make_report():
       '[5] w64devkit 2.11.0 official release：\nhttps://github.com/skeeto/w64devkit/releases/tag/v2.11.0']
     for text in references:add(text,'small')
 
-    path=ROOT/'report/实验报告.pdf';path.parent.mkdir(exist_ok=True)
+    path=experiment/'report/实验报告.pdf';path.parent.mkdir(exist_ok=True)
     def decorate(canvas,doc):
         canvas.saveState();w,h=A4
         canvas.setStrokeColor(colors.HexColor('#d8e2eb'));canvas.line(18*mm,h-16*mm,w-18*mm,h-16*mm)
@@ -302,10 +312,15 @@ def make_report():
         author='课程项目实验材料',subject='测量、分析、优化与验证；完整代码与实验数据随包提供')
     doc.build(story,onFirstPage=decorate,onLaterPages=decorate)
     # Machine-readable section text supports review without re-extracting the PDF.
-    (ROOT/'report/report_metrics.json').write_text(json.dumps(dict(
+    (experiment/'report/report_metrics.json').write_text(json.dumps(dict(
         headline_geomean=overall['V3'],representative_speedup=rep['V3']['speedup_vs_V0'],
         pipeline_speedup=pipeline['V3']['speedup_vs_V0'],profile=env['profile']),indent=2),encoding='utf-8')
     print('Report:',path,flush=True)
     return path
 
-if __name__=='__main__':make_report()
+if __name__ == '__main__':
+    import argparse
+
+    parser = argparse.ArgumentParser(description='Build a PDF from recorded benchmark results.')
+    parser.add_argument('--experiment-dir', type=Path, help='Read results and figures from this experiment directory.')
+    make_report(parser.parse_args().experiment_dir)
