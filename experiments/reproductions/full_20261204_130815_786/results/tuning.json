@@ -1,0 +1,12 @@
+{
+  "selected_tile": 64,
+  "calibration": "seed=1949, 1024x1024 float32, k=7, single thread",
+  "policy": "Lowest median among 16/32/64/128/256; fixed before photographic benchmarks",
+  "medians_ms": {
+    "16": 1.442625,
+    "32": 1.28405,
+    "64": 1.233325,
+    "128": 1.35205,
+    "256": 1.393675
+  }
+}

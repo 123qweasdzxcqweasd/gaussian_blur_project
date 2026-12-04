@@ -1,0 +1,15 @@
+{
+    "run_id":  "full_20261204_130815_786",
+    "purpose":  "Independent reproduction run",
+    "mode":  "full",
+    "measured_at":  "2026-12-04T13:09:34.560792+08:00",
+    "completed_at":  "2026-12-04T13:16:48.9857667+08:00",
+    "compute_records":  1890,
+    "pipeline_records":  60,
+    "scaling_records":  40,
+    "small_checks_passed":  240,
+    "large_checks_passed":  189,
+    "tile":  64,
+    "v3_compute_geomean_speedup":  31.86231683380914,
+    "v3_pipeline_speedup":  5.505252090497846
+}

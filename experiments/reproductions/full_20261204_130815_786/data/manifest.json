@@ -1,0 +1,142 @@
+{
+  "source_tag": "scikit-image v0.25.2",
+  "source_documentation": "https://scikit-image.org/docs/0.25.x/api/skimage.data.html",
+  "preprocessing": "Pillow L conversion, center crop + Lanczos resize; PNG compress_level=1",
+  "images": [
+    {
+      "image": "coffee",
+      "size": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "original_size": [
+        600,
+        400
+      ],
+      "original_sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+      "prepared_sha256": "5d279d08424521ccc8236a374f2d8d4c4195ce3f210e3ee7b836ddf1d5afb490",
+      "file": "coffee_1080p.png",
+      "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/coffee.png",
+      "license": "CC0, Rachel Michetti"
+    },
+    {
+      "image": "coffee",
+      "size": "1440p",
+      "width": 2560,
+      "height": 1440,
+      "original_size": [
+        600,
+        400
+      ],
+      "original_sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+      "prepared_sha256": "1c07d544c5cb4b4d082511959a4fa9ea23b1d33ffbadefa063841502bfb12593",
+      "file": "coffee_1440p.png",
+      "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/coffee.png",
+      "license": "CC0, Rachel Michetti"
+    },
+    {
+      "image": "coffee",
+      "size": "2160p",
+      "width": 3840,
+      "height": 2160,
+      "original_size": [
+        600,
+        400
+      ],
+      "original_sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+      "prepared_sha256": "57adb36ac1d90573bfb2f6ea4626126c74d0e65d8f75b10efb488d7942e9ee9e",
+      "file": "coffee_2160p.png",
+      "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/coffee.png",
+      "license": "CC0, Rachel Michetti"
+    },
+    {
+      "image": "chelsea",
+      "size": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "original_size": [
+        451,
+        300
+      ],
+      "original_sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+      "prepared_sha256": "39979c3c15dd87a1f3f19379c984acb7f83c281b63489740b77d082d81090618",
+      "file": "chelsea_1080p.png",
+      "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/chelsea.png",
+      "license": "CC0, Stefan van der Walt"
+    },
+    {
+      "image": "chelsea",
+      "size": "1440p",
+      "width": 2560,
+      "height": 1440,
+      "original_size": [
+        451,
+        300
+      ],
+      "original_sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+      "prepared_sha256": "e7624c8449c2acb400a93f6bd4142fa1f3d01ca45613ae631816cd28ea89fa6b",
+      "file": "chelsea_1440p.png",
+      "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/chelsea.png",
+      "license": "CC0, Stefan van der Walt"
+    },
+    {
+      "image": "chelsea",
+      "size": "2160p",
+      "width": 3840,
+      "height": 2160,
+      "original_size": [
+        451,
+        300
+      ],
+      "original_sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+      "prepared_sha256": "469050541a268a8cff42cc628a22ad4c5159f9a39aab559922d4cc01bfeaa398",
+      "file": "chelsea_2160p.png",
+      "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/chelsea.png",
+      "license": "CC0, Stefan van der Walt"
+    },
+    {
+      "image": "astronaut",
+      "size": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "original_size": [
+        512,
+        512
+      ],
+      "original_sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+      "prepared_sha256": "fbac510ca64e350f5b27ef9a6d3f8ed65521bd027711356270b8f8f515e687b5",
+      "file": "astronaut_1080p.png",
+      "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/astronaut.png",
+      "license": "NASA Eileen Collins image; no known copyright restrictions (scikit-image documentation)"
+    },
+    {
+      "image": "astronaut",
+      "size": "1440p",
+      "width": 2560,
+      "height": 1440,
+      "original_size": [
+        512,
+        512
+      ],
+      "original_sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+      "prepared_sha256": "b67aff2a2d3bdee671880d43610f8f3e7b06c70003c7146cc2c72616e28de2e1",
+      "file": "astronaut_1440p.png",
+      "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/astronaut.png",
+      "license": "NASA Eileen Collins image; no known copyright restrictions (scikit-image documentation)"
+    },
+    {
+      "image": "astronaut",
+      "size": "2160p",
+      "width": 3840,
+      "height": 2160,
+      "original_size": [
+        512,
+        512
+      ],
+      "original_sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+      "prepared_sha256": "49f03175b39d46039543fd3dacf153c5e029b3c1a665a5bd4dc3c45e89bdea63",
+      "file": "astronaut_2160p.png",
+      "source": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/astronaut.png",
+      "license": "NASA Eileen Collins image; no known copyright restrictions (scikit-image documentation)"
+    }
+  ]
+}
