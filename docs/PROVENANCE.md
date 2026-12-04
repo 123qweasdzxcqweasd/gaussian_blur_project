@@ -1,22 +1,26 @@
-# 本次结果与文件来源
+# 实验结果与文件来源
 
-## 当前正式实验
+## 12 月 4 日正式材料与后续复现
 
-本次提交采用上传实验目录中 `results/environment.json` 标识的运行：2026-12-01 16:47:24 +08:00，Intel Core i5-12500H，Windows 11，Python 3.12.10，GCC 16.2.0，full，条带 64。其主要计算结果为 V3 37.93 倍，完整处理流程为 4.30 倍。
+正式 Word 和 PDF 使用 `experiments/rerun_20261204_102344/` 的数据。根目录的计时 CSV 和绘图文件来自该轮实验，`results/business_metrics.json` 与 `results/business_metrics.csv` 根据该轮完整批次中位耗时计算。`experiments/reproductions/` 保存后续各次复现，每轮目录都有自己的环境、计时、图表和文件哈希。可通过 [仓库首页](../README.md) 找到正式报告与复现命令。
+
+## 12 月 1 日历史归档
+
+12 月 1 日归档采用原上传目录中 `results/environment.json` 标识的运行：2026-12-01 16:47:24 +08:00，Intel Core i5-12500H，Windows 11，Python 3.12.10，GCC 16.2.0，full，条带 64。其主要计算结果为 V3 37.93 倍，完整处理流程为 4.30 倍。
 
 `timings.csv`、`pipeline.csv`、`scaling.csv`、数值校验 CSV、现有图表和 12 页 PDF 均沿用上传包原始字节，没有将另一次电脑的计时填入本次结果。README、应用指标解释、GitHub 指南和只读校验脚本是在整理提交材料时补充的；`business_metrics.json/csv` 仅从已记录的批次中位数换算速率。
 
 `experiments/submitted_2026-12-01/` 保存这次 full 的固定副本，包括结果、图表、报告、构建参数及向量化日志、输入清单和测量源码。原有实验入口只写根目录的工作结果，不写这份副本。固定副本自己的 `FILE_HASHES.json` 用于核验其字节完整性。
 
-重新整理时核验了环境记录的三个源码哈希：`src/gaussian.cpp`、`scripts/run.py`、`scripts/build.py` 均与上传包中的对应源码一致。`results/measurement_driver.py` 从已通过记录哈希校验的本次 `scripts/run.py` 还原，固定副本中也保留对应文件。
+重新整理时核验了环境记录的三个源码哈希：`src/gaussian.cpp`、`scripts/run.py`、`scripts/build.py` 均与上传包中的对应源码一致。历史归档保留了已通过记录哈希校验的测量驱动副本 `measurement_driver.py`。
 
 ## 旧记录
 
 上传目录中还带有原始项目在 2026-11-17 的快速复现记录、旧驱动副本、旧依赖列表和旧整包哈希清单。它们并非 2026-12-01 新电脑 full 的新增验证。因此将这些文件移到 `docs/history/`，保留原始字节，并明确其历史用途。
 
-新的 `results/delivery_validation.json` 是本次对归档数据的只读完整性与统计核验结果，**不表示重新执行了一次完整性能实验或在新环境运行了 quick**。
+`results/delivery_validation.json` 保存的是 12 月 1 日归档的完整性与统计核验记录。
 
-`results/dependencies_from_uploaded_venv.json` 从本次上传 `.venv` 内各包的 METADATA 恢复安装版本，标注了归档检查来源。正式测量时的直接依赖版本以 `environment.json` 为准；恢复的 METADATA 不能证明测量后环境从未变化。
+`results/dependencies_from_uploaded_venv.json` 是从 12 月 1 日上传的 `.venv` 中读取的依赖元数据。各轮测量的直接依赖版本见对应的 `environment.json`。
 
 ## 下载包与公开仓库
 
