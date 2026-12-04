@@ -2,16 +2,35 @@
 
 本文命令在项目根目录的 PowerShell 中执行。下载包解压后，应能在同一层看到 `README.md`、`run_all.ps1`、`src` 和 `scripts`。
 
-## 已经在另一台电脑完成 full
+## 用独立目录一键复现
 
-无需为了上传再重跑。将旧文件夹改名备份，把本下载包解压到一个干净目录，再进行校验和 Git 上传即可。可以继续使用原父目录，但不要把旧 `.venv` 和旧 DLL 混入干净目录；它们记录了旧路径或本机指令集。
+Windows 10/11 x64 上安装 64 位 Python 3.12。首次安装依赖或下载工具链时需要联网。在含有 `reproduce.ps1` 的仓库根目录运行。
 
 ```powershell
-Set-Location -LiteralPath 'E:\你的目录\gaussian_blur_project'
-py -3.12 .\scripts\verify_submission.py --all-files
+powershell -NoProfile -ExecutionPolicy Bypass -File .\reproduce.ps1 -Profile quick
+powershell -NoProfile -ExecutionPolicy Bypass -File .\reproduce.ps1 -Profile full
 ```
 
-这一步不需要 NumPy、OpenCV 或 GCC。校验应输出 `status: PASS`。`--all-files` 检查本下载包的全部清单文件；如果之后有意修改 README 或重跑实验，全部文件校验出现差异是正常的。此时不带 `--all-files` 可继续核验固定提交快照、原图和测量源码。
+`quick` 用于确认流程可以运行，`full` 用于复现完整实验矩阵。`-PythonExecutable` 和 `-Compiler` 接受可执行文件路径。入口把源代码和原图复制到 `work/repro/<运行编号>/project/`，委托 `run_all.ps1` 完成构建和测量。成功后控制台打印归档路径 `experiments/reproductions/<运行编号>/`，其中包含 CSV、环境与构建配置、图表、该轮 PDF、`reproduction.json` 和文件清单。
+
+上传复现结果时，将下例中的路径替换成实际打印的归档目录。根目录正式报告以 12 月 4 日实验为准。以后同样的代码可在不同硬件上得到对应环境的独立复现记录。
+
+```powershell
+git add -- 'experiments/reproductions/full_实际运行编号'
+git diff --cached --name-only
+git commit -m "Add Gaussian blur reproduction results"
+git push origin main
+```
+
+## 恢复已经完成计时的实验
+
+如果终端已输出测量汇总和加速比，随后在生成报告时中断，记录仍在控制台打印的 `Run workspace`。先修复报告错误，然后在仓库根目录执行下面的命令，将 `quick_实际运行编号` 换成原编号。
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\reproduce.ps1 -ResumeRunId 'quick_实际运行编号'
+```
+
+如果错误是找不到 `make_report`，确认根目录中有 `scripts/make_report.py`。恢复入口会检查原测量记录和源码哈希，补齐工作目录中缺少的报告脚本，重用原虚拟环境生成 PDF 并完成归档。如果计时记录或图表尚未完成，应重新启动对应模式。
 
 ## Windows 前置条件
 
@@ -28,7 +47,9 @@ py -3.12 --version
 
 如果找不到 `py`，在下面命令中传入真实存在的 `python.exe` 路径。`D:\Python312\python.exe` 只是路径示例。
 
-## 一键运行
+## 运行原始实验入口
+
+`run_all.ps1` 用于直接在当前项目中测量。它会更新根目录的 `results/`、`figures/`、`report/` 和数据清单。日常复现使用上面的独立目录入口。
 
 ```powershell
 # 推荐先确认整条流程能跑通
@@ -54,11 +75,11 @@ powershell -ExecutionPolicy Bypass -File .\run_all.ps1 -Profile full -PythonExec
 
 两种模式均准备九张尺寸图并执行 240 项小规模数值检查。quick 的正式大图配置检查为 21 项，full 为 189 项。运行时间取决于硬件、温度和安装网络；首次安装耗时不属于滤波性能指标。
 
-完成后查看 `report/实验报告.pdf`、`results/findings.json` 和 `figures/`。根目录显示的是**最近一次运行**结果；本次已完成 full 的固定材料始终在 `experiments/submitted_2026-12-01/`。
+完成后查看 `report/实验报告.pdf`、`results/findings.json` 和 `figures/`。`run_all.ps1` 的根目录输出对应最近一次直接运行。12 月 4 日的正式归档存于 `experiments/rerun_20261204_102344/`，12 月 1 日的归档存于 `experiments/submitted_2026-12-01/`。
 
 ## 逐阶段执行
 
-一键脚本成功初始化环境后，可使用同一解释器执行：
+下列命令在已完成构建的项目目录中执行。通过 `reproduce.ps1` 构建时，该目录是控制台打印的 `Run workspace`。
 
 ```powershell
 $python = Join-Path $PWD '.venv\Scripts\python.exe'
@@ -84,18 +105,18 @@ $cxx = (Get-Content -LiteralPath '.\work\compiler_path.txt' -Raw -Encoding UTF8)
 
 ## 自选图片应用
 
-完成环境与编译后，下面命令处理输入目录中的图片：
+下列命令在与上节相同的已构建项目目录中执行。
 
 ```powershell
-& .\.venv\Scripts\python.exe .\scripts\process_images.py --input 'D:\images' --output 'D:\blurred_parallel' --version parallel --kernel 15 --threads 4 --tile 64
-& .\.venv\Scripts\python.exe .\scripts\process_images.py --input 'D:\images' --output 'D:\blurred_opencv' --version opencv --kernel 15 --threads 4 --tile 64
+& .\.venv\Scripts\python.exe .\scripts\process_images.py --input 'D:\images' --output 'D:\blurred_parallel' --version parallel --kernel 15 --threads 4 --tile 128
+& .\.venv\Scripts\python.exe .\scripts\process_images.py --input 'D:\images' --output 'D:\blurred_opencv' --version opencv --kernel 15 --threads 4 --tile 128
 ```
 
 也可将 `--input` 指向一张 PNG/JPEG 等图片。输出保持宽高并转换为灰度，不保留彩色通道。核边长必须为正奇数，标准差为 `kernel/6`，边界为复制边界。输入目录不递归，支持 PNG、JPG、JPEG、BMP、TIF、TIFF；同名不同扩展名应分开处理，避免输出文件名冲突。
 
 `processing_summary.csv` 中 `compute_ms` 是一次滤波调用耗时，`total_ms` 是这一张图片的读取至写出耗时。该入口没有采用基准程序的预热与十轮统计，首次调用可能更慢；不要把一张图片的单次时间直接替换正式报告的中位数。比较不同版本时使用相同输入、参数和各自的新输出目录。
 
-`--tile 64` 对应本次机器的校准值；省略该参数会读取当前 `results/tuning.json`，没有校准记录时采用 64。条带值并非所有机器的通用最优值。
+`--tile 128` 是 12 月 4 日校准选出的参数。省略条带参数时会读取当前 `results/tuning.json`，缺少校准记录时使用 64。其它环境可以按各自的校准结果设置。
 
 ## 常见问题
 

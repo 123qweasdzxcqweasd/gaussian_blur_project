@@ -1,0 +1,29 @@
+{
+  "compiler": "g++.exe (GCC) 16.2.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "command": [
+    "E:\\这是一个文件夹\\作业\\1研一上\\系统优化\\12.14作业\\Gaussian_blur\\gaussian_blur_project\\work\\toolchain\\w64devkit\\bin\\g++.exe",
+    "-std=c++17",
+    "-O3",
+    "-march=native",
+    "-fopenmp",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-shared",
+    "E:\\这是一个文件夹\\作业\\1研一上\\系统优化\\12.14作业\\Gaussian_blur\\gaussian_blur_project\\work\\repro\\quick_20261204_120821_395\\project\\src\\gaussian.cpp",
+    "-o",
+    "E:\\这是一个文件夹\\作业\\1研一上\\系统优化\\12.14作业\\Gaussian_blur\\gaussian_blur_project\\work\\repro\\quick_20261204_120821_395\\project\\build\\gaussian.dll",
+    "-fopt-info-vec-optimized=E:\\这是一个文件夹\\作业\\1研一上\\系统优化\\12.14作业\\Gaussian_blur\\gaussian_blur_project\\work\\repro\\quick_20261204_120821_395\\project\\build\\vectorization.txt"
+  ],
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-march=native",
+    "-fopenmp",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-shared"
+  ],
+  "library": "gaussian.dll",
+  "native_cpu_specific": true
+}

@@ -2,6 +2,8 @@
 
 本项目提供一个可运行的离线图片批处理程序：读取图片或目录，转换为灰度浮点图像，执行高斯模糊，再量化并写出同尺寸 PNG。项目以**完整批次耗时和每秒处理图片数**评价应用性能，并通过独立滤波计时分析各层优化的贡献。
 
+课件选题方向为**数据处理**，运行环境为 Windows PC。实验负载包含图像读取、灰度转换、CPU 高斯滤波与 PNG 输出。
+
 Python 负责数据准备、数值校验、计时和结果汇总，C++ 实现计算内核。项目保留直接二维卷积、可分离滤波、连续访问与 SIMD、条带缓冲和 OpenMP 并行五个版本，并采用 OpenCV 作为成熟实现对照。
 
 ## 报告与实验材料
@@ -71,44 +73,46 @@ py -3.12 .\scripts\verify_submission.py --all-files
 
 校验脚本仅使用 Python 标准库，不安装依赖，不重新测量，也不改写结果。若后续编辑文档或重跑实验，`--all-files` 可能因文件与清单不一致而报告差异；不带该参数时仍可核验固定提交快照与测量源码。
 
-## 复现实验
+## 一键复现
 
-推荐 Windows 10/11 x64 和 64 位 Python 3.12。首次安装依赖及准备工具链需要联网。在项目根目录打开 PowerShell：
+推荐 Windows 10/11 x64 和 64 位 Python 3.12。首次安装依赖或下载工具链需要联网。下载或克隆仓库后，在项目根目录打开 PowerShell。
 
 ```powershell
 # 快速验证依赖、编译、正确性、测量、绘图和报告生成
-powershell -ExecutionPolicy Bypass -File .\run_all.ps1 -Profile quick
+powershell -NoProfile -ExecutionPolicy Bypass -File .\reproduce.ps1 -Profile quick
 
-# 完整正式矩阵
-powershell -ExecutionPolicy Bypass -File .\run_all.ps1 -Profile full
+# 复现完整实验矩阵
+powershell -NoProfile -ExecutionPolicy Bypass -File .\reproduce.ps1 -Profile full
 ```
 
-若 Python 没有注册到启动器，可显式指定实际安装路径；路径示例如下：
+若 Python 没有注册到启动器，可通过 `-PythonExecutable` 指定本机的 `python.exe`。已有支持 OpenMP 的 GCC 时，可通过 `-Compiler` 指定 `g++.exe`。
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\run_all.ps1 -Profile quick -PythonExecutable 'D:\Python312\python.exe'
+powershell -NoProfile -ExecutionPolicy Bypass -File .\reproduce.ps1 -Profile quick -PythonExecutable 'D:\Python312\python.exe'
 ```
 
-脚本会在项目内创建 `.venv`，安装 `requirements.txt` 中的固定直接依赖，检查 OpenMP 编译器，必要时下载并校验固定版本 w64devkit，再完成构建、数值校验、参数校准、计时、汇总及 PDF 生成。构建使用 `-march=native`，换电脑需要重新编译。
+入口在 `work/repro/` 中创建独立工作目录，调用现有 `run_all.ps1` 安装依赖、准备编译器、重新构建、校准、计时、验证并生成图表和 PDF。完成后检查记录数、正确性结果及源码哈希，再把本轮材料归档到控制台打印的 `experiments/reproductions/<运行编号>/`。其中 `reproduction.json` 汇总本轮结果，`FILE_HASHES.json` 记录归档文件哈希。虚拟环境和编译产物留在 `work/repro/`。
+
+脚本在开始前检查源码和图像。若计时及绘图已完成，只在生成 PDF 时中断，修复报错后可传入 `-ResumeRunId` 和原运行编号，直接完成报告和归档。命令见 [中断后的恢复步骤](docs/RUNNING.md#恢复已经完成计时的实验)。
 
 | 模式 | 计算计时记录 | 完整流程记录 | 线程扩展记录 | 用途 |
 | --- | ---: | ---: | ---: | --- |
 | quick | 63 | 18 | 12 | 验证整个运行流程 |
 | full | 1890 | 60 | 40 | 完整正式实验 |
 
-一键运行会更新根目录下的 `results/`、`figures/`、`report/` 和输入清单。12 月 4 日的正式数据存于 `experiments/rerun_20261204_102344/`。一键运行的默认输出位于根目录，所用机器和耗时记录在每次生成的环境与结果文件中。
+正式报告采用 `experiments/rerun_20261204_102344/` 中的 12 月 4 日数据。后续复现作为独立记录，可提交单个运行目录。应结合该目录的 `environment.json` 解读性能差异。改用新一轮作为正式实验时，再同步更新正式报告和首页数据。
 
-可使用现有归档重建 PDF。命令直接读取 12 月 4 日的数据和图表。
+`run_all.ps1` 也可直接运行，并会更新根目录的实验输出。逐阶段操作见运行说明。已有 12 月 4 日数据时，可以只重建该轮 PDF。
 
 ```powershell
 & .\.venv\Scripts\python.exe .\scripts\make_report.py --experiment-dir experiments/rerun_20261204_102344
 ```
 
-逐阶段命令、编译器选择、常见问题和 Linux 入口见 [运行与复现说明](docs/RUNNING.md)。本次正式性能数据来自所记录的 Windows 环境。
+逐阶段命令、编译器选择、归档上传和 Linux 入口见 [运行与复现说明](docs/RUNNING.md)。本次正式性能数据来自所记录的 Windows 环境。
 
 ## 处理自己的图片
 
-完成 quick 或 full 的环境准备和构建后，可运行实际图片处理入口：
+在已构建的项目目录中运行以下命令。使用 `reproduce.ps1` 后，先进入控制台打印的 `Run workspace`，该目录包含本轮的虚拟环境和动态库。
 
 ```powershell
 & .\.venv\Scripts\python.exe .\scripts\process_images.py --input 'D:\images' --output 'D:\blurred_parallel' --version parallel --kernel 15 --threads 4 --tile 128
@@ -133,12 +137,14 @@ powershell -ExecutionPolicy Bypass -File .\run_all.ps1 -Profile quick -PythonExe
 ```text
 src/                              C++ 高斯模糊内核
 scripts/                          构建、校验、基准、应用处理和报告脚本
+reproduce.ps1                     独立运行并归档结果的 Windows 入口
 data/                             原图、来源和输入清单
 results/                          当前工作实验数据
 figures/                          当前工作图表
 report/                           Word 报告与 PDF
 experiments/rerun_20261204_102344/   12 月 4 日正式结果、图表和构建配置
 experiments/submitted_2026-12-01/   12 月 1 日 full 归档
+experiments/reproductions/        后续复现产生的独立运行记录
 docs/                             运行、性能分析、来源及历史资料说明
 AI_USAGE.txt                      AI 使用情况声明
 FILE_HASHES.json                   本版本文件完整性清单

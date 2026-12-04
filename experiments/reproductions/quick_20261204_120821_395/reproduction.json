@@ -1,0 +1,15 @@
+{
+    "run_id":  "quick_20261204_120821_395",
+    "purpose":  "Independent reproduction run",
+    "mode":  "quick",
+    "measured_at":  "2026-12-04T12:09:48.059558+08:00",
+    "completed_at":  "2026-12-04T12:21:30.4343659+08:00",
+    "compute_records":  63,
+    "pipeline_records":  18,
+    "scaling_records":  12,
+    "small_checks_passed":  240,
+    "large_checks_passed":  21,
+    "tile":  32,
+    "v3_compute_geomean_speedup":  25.856391887997678,
+    "v3_pipeline_speedup":  4.180905555811217
+}

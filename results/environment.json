@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-01T16:47:24.238544+08:00",
+  "timestamp": "2026-12-04T10:10:32.661828+08:00",
   "timezone": "Asia/Shanghai",
   "platform": "Windows-11-10.0.26200-SP0",
   "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
@@ -20,7 +20,7 @@
     "compiler": "g++.exe (GCC) 16.2.0",
     "platform": "Windows-11-10.0.26200-SP0",
     "command": [
-      "E:\\这是一个文件夹\\作业\\1研一上\\系统优化\\12.14作业\\gaussian_blur_project\\work\\toolchain\\w64devkit\\bin\\g++.exe",
+      "E:\\这是一个文件夹\\作业\\1研一上\\系统优化\\12.14作业\\Gaussian_blur\\gaussian_blur_project\\work\\toolchain\\w64devkit\\bin\\g++.exe",
       "-std=c++17",
       "-O3",
       "-march=native",
@@ -28,10 +28,10 @@
       "-fno-fast-math",
       "-ffp-contract=off",
       "-shared",
-      "E:\\这是一个文件夹\\作业\\1研一上\\系统优化\\12.14作业\\gaussian_blur_project\\src\\gaussian.cpp",
+      "E:\\这是一个文件夹\\作业\\1研一上\\系统优化\\12.14作业\\Gaussian_blur\\gaussian_blur_project\\src\\gaussian.cpp",
       "-o",
-      "E:\\这是一个文件夹\\作业\\1研一上\\系统优化\\12.14作业\\gaussian_blur_project\\build\\gaussian.dll",
-      "-fopt-info-vec-optimized=E:\\这是一个文件夹\\作业\\1研一上\\系统优化\\12.14作业\\gaussian_blur_project\\build\\vectorization.txt"
+      "E:\\这是一个文件夹\\作业\\1研一上\\系统优化\\12.14作业\\Gaussian_blur\\gaussian_blur_project\\build\\gaussian.dll",
+      "-fopt-info-vec-optimized=E:\\这是一个文件夹\\作业\\1研一上\\系统优化\\12.14作业\\Gaussian_blur\\gaussian_blur_project\\build\\vectorization.txt"
     ],
     "flags": [
       "-std=c++17",
@@ -46,7 +46,7 @@
     "native_cpu_specific": true
   },
   "profile": "full",
-  "tile": 64,
+  "tile": 128,
   "compute_repeats": 10,
   "warmup_calls": 2,
   "random_seed": 20261117,

@@ -42,7 +42,7 @@ git config user.email "你的 GitHub 提交邮箱"
 
 - README 中的应用用途、运行命令和实测结果。
 - `src/`、`scripts/`、`data/` 与 `requirements.txt`。
-- `experiments/submitted_2026-12-01/` 中的 full 原始记录、环境、图表和 PDF。
+- `experiments/rerun_20261204_102344/` 中的正式 full 原始记录、环境、图表和 PDF。
 - `AI_USAGE.txt`。
 
 提交的仓库地址示例为 `https://github.com/你的用户名/gaussian-blur-optimization`，不要填写本机路径、某个 ZIP 文件地址或只链接到一张截图。
@@ -55,7 +55,7 @@ git config user.email "你的 GitHub 提交邮箱"
 
 > 本项目在方案设计、代码实现、实验分析及文档整理中使用了 Codex 辅助。性能数据来自实际运行，原始记录与复现脚本随仓库提供；复现实验不依赖 AI 服务。
 
-若另行提交 Word 版报告，内容应与这次 i5-12500H 数据一致。此前以另一台机器生成的 50.39 倍、8.57 倍和条带 128，不属于本次提交数据；本次对应 37.93 倍、4.30 倍和条带 64。本包保存的 PDF 已对应本次实验。
+正式 Word 和 PDF 均采用 12 月 4 日的结果。综合计算加速为 47.60 倍，完整流程加速为 4.77 倍，条带高度为 128 行。后续通过 `reproduce.ps1` 生成的独立记录可单独上传，运行与归档路径见 [复现说明](RUNNING.md)。
 
 ## GitHub 官方说明
 
